@@ -1,0 +1,75 @@
+{
+  "eos_id": "eos1amr",
+  "slug": "grover-bbbp",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "The model averages 3 fine-tuned GROVER folds, each trained on its own ~80% split of this table; the splits were not recorded.",
+  "licence_note": "Licence values are copied from the October record and are under review.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "superset",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "p_np",
+      "status": "extracted",
+      "file": "data/p_np.csv",
+      "n_rows": 2039,
+      "n_positives": 1560,
+      "label_type": "binary",
+      "label_rule": "1 = crosses the blood-brain barrier, 0 = does not (MoleculeNet BBBP classes)",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/tencent-ailab/grover/blob/afcf06bc30f3af93b8e4a74be7069d88c675b3f4/exampledata/finetune/bbbp.csv",
+      "source_key": "column p_np",
+      "dataset_url": "https://acs.figshare.com/articles/dataset/A_Bayesian_Approach_to_i_in_Silico_i_Blood_Brain_Barrier_Penetration_Modeling/2511184",
+      "data_license": "CC-BY-NC-4.0",
+      "data_license_source": "https://acs.figshare.com/articles/dataset/A_Bayesian_Approach_to_i_in_Silico_i_Blood_Brain_Barrier_Penetration_Modeling/2511184",
+      "data_license_basis": "deposit-metadata",
+      "evidence": "predict.py averages fold_0/1/2 (ensemble_size 3); GROVER's recipe uses --num_folds 3 with 80/10/10 splits; same case as eos481p and eos5smc",
+      "note": "blood-brain barrier penetration; MoleculeNet via the GROVER finetuning mirror, which is not this model's own repo - the benchmark is identical, the provenance is the mirror"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "grover-pretraining-chembl",
+      "status": "unreleased",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "GROVER pretraining set: ChEMBL portion (ChEMBL release unrecorded)",
+      "label_origin": "none",
+      "negatives": "none",
+      "training_subset": "none",
+      "data_match": "none",
+      "reason_code": "not_released",
+      "reason": "ChEMBL share of the 11M GROVER corpus; not released as a list.",
+      "copied_from": "eos7w6n",
+      "evidence": "arXiv 2007.02835",
+      "confidence": "high",
+      "note": "GROVER was pretrained on these molecules before it was trained on this model's data."
+    },
+    {
+      "name": "grover-pretraining-zinc15",
+      "status": "unreleased",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "GROVER pretraining set: ZINC15 portion (version not given)",
+      "label_origin": "none",
+      "negatives": "none",
+      "training_subset": "none",
+      "data_match": "none",
+      "reason_code": "not_released",
+      "reason": "About 10 million of the 11 million molecules collected from ZINC15 and ChEMBL trained GROVER-large; the split between sources is not reported. Only a tryout.csv example is shipped.",
+      "copied_from": "eos7w6n",
+      "evidence": "arXiv 2007.02835 ('We collect 11 million (M) unlabelled molecules sampled from ZINC15 and Chembl'); ersilia-os/eos7w6n tree (grover_large.pt)",
+      "confidence": "high",
+      "note": "GROVER was pretrained on these molecules before it was trained on this model's data."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
